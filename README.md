@@ -9,17 +9,17 @@
 
 ## Description
 
-Harness is a reusable, self-improving [Claude Code](https://claude.com/claude-code) harness: a self-contained set of skills, rules and config that lives entirely under a project's `.claude/` folder.
+Harness is a reusable, self-improving [Claude Code](https://claude.com/claude-code) harness: a self-contained set of commands, skills, rules and config that lives entirely under a project's `.claude/` folder.
 
 ![Harness architecture](harness.png)
 
 ## Features
 
-- **`/skill-improve`** (this repo only): scores the harness skills, learns from similar skills elsewhere and keeps only the changes that raise the score.
+- **`/improve-harness`** (this repo only): scores the harness commands and skills, learns from similar ones elsewhere and keeps only the changes that raise the score.
 
 ## Skills and commands
 
-Run the orchestrator. It runs its sub skills and commands for you; run one of those on its own only to redo or check that part.
+Run the orchestrator. It runs its sub commands and skills for you; run one of those on its own only to redo or check that part. Commands start only when you type them; the skill `/verify-claims` is also picked up from a plain prompt.
 
 ### Onboarding
 
@@ -37,13 +37,16 @@ Run the orchestrator. It runs its sub skills and commands for you; run one of th
 
 <table>
 <tr><th width="30%">Orchestrator</th><th width="25%">Sub skill/command</th><th width="45%">Description</th></tr>
-<tr><td rowspan="7"><code>/dev</code><br>Takes requirements all the way to implemented, tested changes: write-spec, write-plan, then the code (implement-requirements) and its tests (write-test-plan, update-tests) side by side, then test-changes, a clean-code check, fixes and a last test pass.</td><td><code>/write-spec</code></td><td>Turns requirements into a complete, unambiguous specification, asking about every gap.</td></tr>
-<tr><td><code>/write-plan</code></td><td>Researches the codebase and writes a plan of the code change, in file-specific tasks grouped into parallel waves.</td></tr>
+<tr><td rowspan="10"><code>/dev</code><br>Takes requirements all the way to implemented, tested, checked and verified changes: write-spec, then write-plan and before images side by side, then the code (implement-requirements) and its tests (write-test-plan, update-tests) side by side, then test-changes, a requirements check whose gaps are fixed automatically, a clean-code and risks check in fresh contexts, one round of the fixes you pick (code and tests side by side), a last test pass and after images, ending in a verification report of what each requirement looks like before and after, and what you must check by hand. Records each step in the work item folder, so it can resume, run in the background (handing its questions back to you) and report its state with <code>/dev status</code>.</td><td><code>/write-spec</code></td><td>Turns requirements into a complete, unambiguous specification, asking about every gap.</td></tr>
+<tr><td><code>/write-plan</code></td><td>Researches the codebase and writes a plan of the code change, in file-specific tasks grouped into parallel waves, with each changed signature's callers; a risky plan is red-teamed by a fresh reviewer.</td></tr>
+<tr><td><code>/capture-evidence</code></td><td>Captures before and after images of what each acceptance criterion shows (pages, or command output rendered as a page) with Playwright installed outside the project, starting and stopping the app itself, and writes a verification report: images per criterion, numbered manual steps for what an image cannot show.</td></tr>
 <tr><td><code>/implement-requirements</code></td><td>Changes the project's code files, never its tests, until every requirement, finding or failing test given is proven met against a new verification checklist; each run is an independent request.</td></tr>
 <tr><td><code>/write-test-plan</code></td><td>Plans the tests from the requirements alone: new cases, and which existing tests stay, change or go, each traced to a requirement and planned to meet the coverage threshold.</td></tr>
 <tr><td><code>/update-tests</code></td><td>Writes, changes and deletes tests exactly as a test plan says, in the project's style, without reading the code under test.</td></tr>
 <tr><td><code>/test-changes</code></td><td>Tests the uncommitted changes end to end: runs the related tests, gets the code fixed until every test the change broke passes (or, with <code>no-fix</code>, reports them), and meets the coverage threshold by planning and writing the tests the under-covered requirements lack.</td></tr>
-<tr><td><code>/check-clean-code</code></td><td>Checks code against the clean-code rules and writes a Markdown report; never edits code.</td></tr>
+<tr><td><code>/check-requirements</code></td><td>Checks the change against its spec and plan: per requirement, the code that meets it and the test that covers it, scope creep and plan tasks not done; writes a report, never edits.</td></tr>
+<tr><td><code>/check-clean-code</code></td><td>Checks code (a diff file, the uncommitted changes by default, the staged changes, a branch against its base, a pull request, paths or the whole codebase) against the clean-code rules and writes a Markdown report (with <code>no-report</code>, prints the findings instead); never edits code.</td></tr>
+<tr><td><code>/check-risks</code></td><td>Reads a change (a diff file, the uncommitted changes by default, the staged changes, a branch against its base, a pull request or paths) for likely bugs and security holes, each quoting the exact line it is about; writes a report, never edits.</td></tr>
 <tr><td><code>/implement-requirements</code><br>Changes the project's code files, never its tests, until every requirement, finding or failing test given is proven met against a new verification checklist; each run is an independent request.</td><td><code>/write-checklist</code></td><td>Writes a verification checklist for requirements, each item with an automated proof.</td></tr>
 </table>
 
@@ -63,9 +66,11 @@ Run the orchestrator. It runs its sub skills and commands for you; run one of th
 ### Code review
 
 <table>
-<tr><th width="30%">Skill/command</th><th width="70%">Description</th></tr>
-<tr><td><code>/check-clean-code</code></td><td>Checks code against the clean-code rules and writes a Markdown report; never edits code.</td></tr>
-<tr><td><code>/verify-claims</code></td><td>Verifies claims about code rigorously with multiple agents and evidence-backed answers.</td></tr>
+<tr><th width="30%">Orchestrator</th><th width="25%">Sub skill/command</th><th width="45%">Description</th></tr>
+<tr><td rowspan="2"><code>/review-changes</code><br>Reviews a change (a diff file, the uncommitted changes by default, the staged changes, a branch against its base, a pull request or paths) with a clean-code check and a risks check run side by side in fresh contexts, and lists their findings together in chat, each with its <code>path:line</code>; never edits code or comments on a pull request.</td><td><code>/check-clean-code</code></td><td>Checks code (a diff file, the uncommitted changes by default, the staged changes, a branch against its base, a pull request, paths or the whole codebase) against the clean-code rules and writes a Markdown report (with <code>no-report</code>, prints the findings instead); never edits code.</td></tr>
+<tr><td><code>/check-risks</code></td><td>Reads a change (a diff file, the uncommitted changes by default, the staged changes, a branch against its base, a pull request or paths) for likely bugs and security holes, each quoting the exact line it is about; writes a report, never edits.</td></tr>
+<tr><td colspan="2"><code>/check-requirements</code></td><td>Checks the change against its spec and plan: per requirement, the code that meets it and the test that covers it, scope creep and plan tasks not done; writes a report, never edits.</td></tr>
+<tr><td colspan="2"><code>/verify-claims</code></td><td>Verifies claims about code rigorously with multiple agents and evidence-backed answers.</td></tr>
 </table>
 
 ### Version control
@@ -83,6 +88,14 @@ Run the orchestrator. It runs its sub skills and commands for you; run one of th
 <tr><td><code>/monitor</code></td><td>Starts a local, read-only dashboard of the project's live Claude Code sessions and subagents.</td></tr>
 </table>
 
+### Communication
+
+<table>
+<tr><th width="30%">Skill/command</th><th width="70%">Description</th></tr>
+<tr><td><code>/explain</code></td><td>Explains a question, topic, file, diff, commit, branch or work item for PMs, stakeholders and non-technical leaders: simple words, technical terms kept and defined, concise; answers in chat only.</td></tr>
+<tr><td><code>/asap</code></td><td>Answers anything immediately, for use mid-meeting: the answer in one sentence plus at most two points, in the same simple words with technical terms kept; never stops to ask and marks what it could not verify; answers in chat only.</td></tr>
+</table>
+
 ## How to run the project?
 
 From the root of the project that should get the harness, run:
@@ -91,9 +104,9 @@ From the root of the project that should get the harness, run:
 curl -fsSL https://raw.githubusercontent.com/busycaesar/Harness/Master/install.sh | bash
 ```
 
-This installs the harness into the project's `.claude/` folder. Run it again to update the harness. Files in `.claude/config/` and `.claude/rules/project/` are never overwritten, so your project's settings and rules survive updates.
+This installs the harness into the project's `.claude/` folder. Run it again to update the harness to its latest version. Files in `.claude/config/` and `.claude/rules/project/` are never overwritten, so your project's settings and rules survive updates. The installer lists the files it installed in `.claude/.harness-manifest`; on an update, it deletes those a newer version no longer ships, and never touches any other file. It also adds an empty `.mcp.json` to the project root, where Claude Code reads the project's MCP servers, for the servers the commands and skills reach outside systems through; an existing `.mcp.json` is never overwritten and never deleted. It refuses to run inside the Harness repository itself.
 
-Then open Claude Code in that project. The skills are available as slash commands.
+Then open Claude Code in that project. Every command and skill above runs as a slash command.
 
 ## Author
 
