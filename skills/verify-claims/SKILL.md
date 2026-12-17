@@ -94,7 +94,7 @@ Never accept a report on trust. For each one:
 
 ### Step 4: Adversarial review pass
 
-For every CONFIRMED or PARTIALLY TRUE verdict, spawn a fresh **skeptic agent** (independent of the original investigator). Give it the claim and the investigator's evidence, and instruct:
+For every CONFIRMED or PARTIALLY TRUE verdict, spawn a fresh **skeptic agent** (independent of the original investigator), all in parallel, at most `max_parallel_tasks` at once. Give it the claim and the investigator's evidence, and instruct:
 
 ```
 Another agent concluded this claim is [verdict] based on the evidence below. Assume
