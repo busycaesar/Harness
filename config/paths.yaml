@@ -1,5 +1,5 @@
-# Harness paths: where harness skills read and write their files.
-# Paths are relative to the project root. Change a value to relocate that artifact for this project.
+# Harness paths: where harness skills and commands read and write their files.
+# Paths are relative to the project root, unless they start with `~`. Change a value to relocate that artifact for this project.
 
 # One folder per work item (feature, fix, ticket, request): <work-items>/<number>/ holds its documents.
 work-items: .claude/work-items/
@@ -27,6 +27,9 @@ run-steps: .claude/config/run-steps.yaml
 
 # The project's test setup (how to find the tests related to a changed file, and the coverage threshold): one YAML file, refreshed on each scan.
 test-setup: .claude/config/test-setup.yaml
+
+# The browser tool (Playwright) that captures verification images: installed here, outside the project, under the user's home. Its browser goes in Playwright's shared default cache.
+browser-tool: ~/.cache/harness/browser-tool/
 
 # The project's own rules (conventions and clean-code practices found in its code): one Markdown file per topic, always loaded.
 # Keep it under `.claude/rules/`, or Claude Code stops loading it.
