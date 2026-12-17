@@ -8,7 +8,7 @@ metadata:
 
 # Project map
 
-Work out a project's architecture from its code: which files exist, which file imports which, where the program starts, and which tier each part belongs to. Hand those findings to the `draw-architecture-map` skill, which draws them.
+Work out a project's architecture from its code: which files exist, which file imports which, where the program starts, and which tier each part belongs to. Hand those findings to `.claude/commands/draw-architecture-map.md`, which draws them.
 
 This command owns the analysis. It makes no decision about how the map looks.
 
@@ -45,7 +45,7 @@ For a large project, split the files across read-only subagents (see `.claude/ru
 
 ## Step 4: Find the entry points
 
-List the files where the program starts: a main guard or main function, the `main`, `bin` or start script in a package manifest, a `CMD` or `ENTRYPOINT` in a Dockerfile, a framework's app or server entry. Each one traces to that evidence.
+This step needs nothing from Step 3: on a large project, run it in a read-only subagent alongside Step 3's. List the files where the program starts: a main guard or main function, the `main`, `bin` or start script in a package manifest, a `CMD` or `ENTRYPOINT` in a Dockerfile, a framework's app or server entry. Each one traces to that evidence.
 
 ## Step 5: Assign tiers
 
@@ -113,17 +113,17 @@ Keep going only while splitting earns something: a section that would divide int
 
 ## Step 7: Draw it
 
-Read the input section of the `draw-architecture-map` skill and write each data file in the format it defines, to a temporary file.
+Read the Input section of `.claude/commands/draw-architecture-map.md` and write each data file in the format it defines, to a temporary file.
 
 `files` holds every listed file. Set `tierLabels` to `true`, so each tier column carries its name. `tiers` lists only the tiers that have a part on this map, in the table's order. `tiers` and `tierOf` describe this map alone, so a section's data file names its own parts and its own tiers, not the project's.
 
-**One map:** write that file and invoke the `draw-architecture-map` skill with it and the map path.
+**One map:** write that file, then read `.claude/commands/draw-architecture-map.md` and follow it, with `$ARGUMENTS` standing for that data file and the map path.
 
 **Sections:** write one data file per section, holding only that section's files, its own imports, and the entry points that fall inside it. Then write the master, which lists the sections, each naming the map file drawn for it.
 
 Name the section maps beside the master: a master at `project-map.html` puts link-engine at `project-map.link-engine.html`, so the whole set moves together and the links keep working.
 
-Invoke `draw-architecture-map` once per section and once for the master. Delete the temporary files afterwards.
+Follow `.claude/commands/draw-architecture-map.md` once per section and once for the master, each time with `$ARGUMENTS` standing for that data file and its map path. Delete the temporary files afterwards.
 
 ## Step 8: Report
 

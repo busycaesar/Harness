@@ -1,6 +1,6 @@
 # Visual design
 
-Every map or diagram drawn as a page (architecture, runbook, flow, data, anything else; by a skill or on request) follows this, so they all read as one family. A page adds only what its own content needs.
+Every map or diagram drawn as a page (architecture, runbook, flow, data, anything else; by a skill, a command or on request) follows this, so they all read as one family. A page adds only what its own content needs.
 
 ## File
 

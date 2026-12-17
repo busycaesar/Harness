@@ -9,7 +9,7 @@ metadata:
 
 Add the tests the uncommitted code changes need, planned from what the user confirms the changes are meant to do. Only test code is added: the code is never fixed.
 
-This command only conducts. It does none of the steps' work itself, does not edit their output files, and does not second-guess their results. Each skill's own rules apply while it runs, including its questions to the user.
+This command only conducts. It does none of the steps' work itself, does not edit their output files, and does not second-guess their results. Each step is a command file in `.claude/commands/` that you read and follow; its own rules apply while it runs, including its questions to the user.
 
 ## Step 1: Check
 
@@ -19,17 +19,17 @@ This command only conducts. It does none of the steps' work itself, does not edi
 
 ## Step 2: Requirements
 
-1. Invoke the `infer-requirements` skill with the work item folder. Let it run to completion, including all its questions to the user.
+1. Read `.claude/commands/infer-requirements.md` and follow it, with `$ARGUMENTS` standing for the work item folder. Let it run to completion, including all its questions to the user.
 2. Take the requirements file path from its report. If it stops without writing one, stop here and report why.
 
 ## Step 3: Test plan and tests
 
-1. Invoke the `write-test-plan` skill with the requirements file, which holds the requirements and the public units, and the work item folder. If it stops without writing a test plan, stop here and report why.
-2. Invoke the `update-tests` skill with the test plan path from its report and the work item folder.
+1. Read `.claude/commands/write-test-plan.md` and follow it, with `$ARGUMENTS` standing for the requirements file, which holds the requirements and the public units, and the work item folder. If it stops without writing a test plan, stop here and report why.
+2. Read `.claude/commands/update-tests.md` and follow it, with `$ARGUMENTS` standing for the test plan path from its report and the work item folder.
 
 ## Step 4: Run
 
-Invoke the `test-changes` skill with the work item folder, the requirements file and `no-fix`. Let it run to completion and take its report.
+Read `.claude/commands/test-changes.md` and follow it, with `$ARGUMENTS` standing for the work item folder, the requirements file and `no-fix`. Let it run to completion and take its report.
 
 ## Step 5: Report
 

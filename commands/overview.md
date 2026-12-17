@@ -8,7 +8,7 @@ metadata:
 
 # Pipeline overview
 
-Work out what this project does to the work it is given: what kinds of input it accepts, every step that transforms them, which step feeds which, and what comes out the other end. Hand those findings to the `draw-architecture-map` skill, which draws them.
+Work out what this project does to the work it is given: what kinds of input it accepts, every step that transforms them, which step feeds which, and what comes out the other end. Hand those findings to `.claude/commands/draw-architecture-map.md`, which draws them.
 
 This command owns the analysis. It makes no decision about how the map looks.
 
@@ -78,7 +78,7 @@ Assign every group to the stage its steps belong to. A group whose steps straddl
 
 ## Step 7: Draw it
 
-Write the data file to a temporary location outside the project, in the shape the `draw-architecture-map` skill documents, mapping this analysis onto it:
+Write the data file to a temporary location outside the project, in the shape `.claude/commands/draw-architecture-map.md` documents, mapping this analysis onto it:
 
 | This analysis | The data file |
 |---|---|
@@ -90,15 +90,15 @@ Write the data file to a temporary location outside the project, in the shape th
 
 Set `orientation` to `vertical`, so the stages draw as bands stacked top to bottom and the flow reads left to right within each one. Stages are steps of a pipeline, not layers of a stack.
 
-Then invoke the `draw-architecture-map` skill with the data file and the map path from Step 1, and delete the data file once the map is written.
+Then read `.claude/commands/draw-architecture-map.md` and follow it, with `$ARGUMENTS` standing for the data file and the map path from Step 1, and delete the data file once the map is written.
 
-Do not write or patch the HTML. If the skill reports an error, fix the data and invoke it again; if it reports warnings, carry them into the report.
+Do not write or patch the HTML. If drawing reports an error, fix the data and follow it again; if it reports warnings, carry them into the report.
 
 ## Step 8: Report
 
 In a few lines:
 
 - The map path, and how many steps, arrows and stages it holds.
-- Every warning the skill reported.
+- Every warning the drawing reported.
 - **What the code did not settle:** a step whose consumer is unclear, an input whose path could not be followed to an output, a branch that was taken on configuration the repository does not fix. Name each one and what is missing.
 - Anything found that looks wrong rather than merely unknown: a step nothing consumes, an input that reaches no output, two steps that consume each other.
