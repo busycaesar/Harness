@@ -1,12 +1,12 @@
 ---
-name: skill-report
-description: Write a Markdown report comparing before and after rubric scores of this repo's harness skills — how much each improved, in which dimensions, and which changes were kept or reverted.
+description: Write a Markdown report comparing before and after rubric scores of this repo's harness commands and skills — how much each improved, in which dimensions, and which changes were kept or reverted.
 argument-hint: <run folder>
+disable-model-invocation: true
 metadata:
   model-tier: Mid
 ---
 
-# Skill report: before vs after
+# Write improvement report: before vs after
 
 Write `<run folder>/report.md` from the files in the run folder given in `$ARGUMENTS`.
 
@@ -15,44 +15,44 @@ Write `<run folder>/report.md` from the files in the run folder given in `$ARGUM
 From the run folder, read:
 
 - `before.json` and `after.json`: score snapshots (required);
-- `decisions.json`: per skill, `kept` or `reverted` (required);
-- `findings/<skill>.md`: what was adopted and rejected, with sources (optional per skill).
+- `decisions.json`: per name, `kept` or `reverted` (required);
+- `findings/<name>.md`: what was adopted and rejected, with sources (optional per name).
 
 If a required file is missing, stop and say which. If the two snapshots have different `rubric` values (the `version` in the rubric's frontmatter), stop: their scores cannot be compared.
 
 ## Step 2: Compute
 
-For each skill:
+For each name:
 
 - **Candidate score**: its total in `after.json`.
 - **Final score**: the candidate score if kept, the before score if reverted.
 - **Change**: final minus before, overall and per dimension.
 
-Overall: the average of before scores and the average of final scores across the skills in the run.
+Overall: the average of before scores and the average of final scores across the names in the run.
 
 ## Step 3: Write the report
 
 ```markdown
-# Skill improvement report — <run folder name>
+# Harness improvement report — <run folder name>
 
-Rubric: <version> · Judge runs: <n> · Skills: <count>
+Rubric: <version> · Judge runs: <n> · Commands: <count> · Skills: <count>
 
 ## Summary
 
 Average score: <before> → <final> (<+/- change>)
 
-| Skill | Before | Candidate | Final | Change | Decision |
-| ----- | ------ | --------- | ----- | ------ | -------- |
+| Name | Kind | Before | Candidate | Final | Change | Decision |
+| ---- | ---- | ------ | --------- | ----- | ------ | -------- |
 
 ## By dimension
 
-| Skill | Clarity | Completeness | Guardrails | Output | Trigger | Conventions | Economy |
-| ----- | ------- | ------------ | ---------- | ------ | ------- | ----------- | ------- |
+| Name | Clarity | Completeness | Guardrails | Output | Trigger | Conventions | Economy |
+| ---- | ------- | ------------ | ---------- | ------ | ------- | ----------- | ------- |
 (each cell: before → final, e.g. "2 → 3")
 
-## Per skill
+## Per name
 
-### <skill> — <before> → <final> (<decision>)
+### <name> (<kind>) — <before> → <final> (<decision>)
 
 - **Improved areas**: dimensions that went up, each with the adopted change that caused it.
 - **Declined areas**: dimensions that went down, if any.
@@ -61,7 +61,7 @@ Average score: <before> → <final> (<+/- change>)
 - If reverted: one line on why (candidate score not higher than before).
 ```
 
-Use only numbers from the snapshots. Do not re-score anything.
+The kind (`command` or `skill`) comes from the snapshots. Use only numbers from the snapshots. Do not re-score anything.
 
 ## Step 4: Report
 

@@ -1,0 +1,13 @@
+# Settings for the /improve-harness workflow (local to this repo). An item is a harness command or skill.
+
+# Independent judge subagents per item; with more than 1, the median score counts.
+judge_runs: 1
+
+# Most similar items examined in one run, across all items.
+max_sources_total: 20
+
+# Fewest sources per item; also sets the most items per run: max_sources_total / min_sources_per_item.
+min_sources_per_item: 2
+
+# Cap for a single item, however few items are in the run.
+max_sources_per_item: 5
